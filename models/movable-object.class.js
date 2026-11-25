@@ -7,8 +7,22 @@ class MovableObject {
   imageCache = {};
   currentImage = 0;
   speed = 0.15;
-otherDirection = false;
+  otherDirection = false;
+  speedY = 0;
+  acceleration=2.5;
 
+  applyGravity(){
+    setInterval(() => {
+      if(this.y < 180){
+      this.y -= this.speedY;
+      this.speedY -=this.acceleration;
+      }
+    },  1000/ 25);
+  }
+
+  isAboveGround(){
+    return this.y < 180;
+  }
 
   //loadImage('img/test.png);
   loadImage(path) {
@@ -28,6 +42,12 @@ otherDirection = false;
     });
   }
 
+  playAnimation(images) {
+    let i = this.currentImage % this.IMAGES_WALKING.length;
+    let path = images[i];
+    this.img = this.imageCache[path];
+    this.currentImage++;
+  }
   moveRight() {
     console.log("Moving right");
   }
@@ -35,6 +55,8 @@ otherDirection = false;
   moveLeft() {
     setInterval(() => {
       this.x -= this.speed;
-    }, 100 / 60);
+    }, 1000 / 60);
   }
 }
+
+
