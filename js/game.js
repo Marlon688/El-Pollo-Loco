@@ -15,6 +15,10 @@ window.addEventListener("keydown", (e) => {
   if (event.keyCode == 39) {
     keyboard.RIGHT = true;
   }
+
+  if (event.keyCode == 38) {
+    keyboard.UP = true;
+  }
   
   if (event.keyCode == 37) {
     keyboard.LEFT = true;
@@ -35,6 +39,10 @@ window.addEventListener("keyup", (e) => {
     keyboard.RIGHT = false;
   }
   
+if (event.keyCode == 38) {
+    keyboard.UP = false;
+  }
+
   if (event.keyCode == 37) {
     keyboard.LEFT = false;
   }

@@ -9,19 +9,19 @@ class MovableObject {
   speed = 0.15;
   otherDirection = false;
   speedY = 0;
-  acceleration=2.5;
+  acceleration = 2.5;
 
-  applyGravity(){
+  applyGravity() {
     setInterval(() => {
-      if(this.y < 180){
-      this.y -= this.speedY;
-      this.speedY -=this.acceleration;
+      if (this.isAboveGround() || this.speedY > 0) {
+        this.y -= this.speedY;
+        this.speedY -= this.acceleration;
       }
-    },  1000/ 25);
+    }, 1000 / 25);
   }
 
-  isAboveGround(){
-    return this.y < 180;
+  isAboveGround() {
+    return this.y < 135;
   }
 
   //loadImage('img/test.png);
@@ -49,7 +49,8 @@ class MovableObject {
     this.currentImage++;
   }
   moveRight() {
-    console.log("Moving right");
+    this.x += this.speed;
+    this.otherDirection = false;
   }
 
   moveLeft() {
@@ -57,6 +58,13 @@ class MovableObject {
       this.x -= this.speed;
     }, 1000 / 60);
   }
+
+jump() {
+  this.speedY = 30;
 }
 
 
+
+
+
+}
