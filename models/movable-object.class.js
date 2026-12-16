@@ -30,6 +30,33 @@ class MovableObject {
     this.img.src = path;
   }
 
+  draw(ctx){
+     ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
+  }
+
+drawFrame(ctx){
+  if(this instanceof Character || this instanceof Chicken) {
+   ctx.beginPath();
+  ctx.lineWidth = '5';
+  ctx.strokeStyle = 'blue';
+  ctx.rect (this.x, this.y, this.width, this.height);
+  ctx.stroke();
+}
+}
+// isColliding(chicken);
+isColliding(mo) {
+  return this.x + this.width > mo.x &&
+  this.y + this.height > mo.y &&
+  this.x < mo.x &&
+  this.y <mo.y + mo.height
+
+}
+
+
+
+
+
+
   /**
    *
    * @param {ARR} arr - ['img/image1.png', 'img/image2.png']
@@ -38,6 +65,7 @@ class MovableObject {
     arr.forEach((path) => {
       let img = new Image();
       img.src = path;
+      img.style = 'transform: scaleX(-1)';
       this.imageCache[path] = img;
     });
   }
@@ -50,21 +78,16 @@ class MovableObject {
   }
   moveRight() {
     this.x += this.speed;
-    this.otherDirection = false;
+    
   }
 
   moveLeft() {
-    setInterval(() => {
-      this.x -= this.speed;
-    }, 1000 / 60);
+    this.x -= this.speed;
+   
+    
   }
 
-jump() {
-  this.speedY = 30;
-}
-
-
-
-
-
+  jump() {
+    this.speedY = 30;
+  }
 }

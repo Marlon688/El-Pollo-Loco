@@ -33,16 +33,20 @@ class Character extends MovableObject {
   }
   animate() {
     setInterval(() => {
+      
       if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
         this.moveRight();
+        this.otherDirection = false;
+        
       }
 
       if (this.world.keyboard.LEFT && this.x > 0) {
-        this.x -= this.speed;
-        this.otherDirection = true;
+        this.moveLeft();
+         this.otherDirection = true;
+       
       }
 
-      if (this.world.keyboard.UP && !this.isAboveGround()) {
+      if (this.world.keyboard.Space && !this.isAboveGround()) {
         this.jump();
       }
 
@@ -61,5 +65,7 @@ class Character extends MovableObject {
     }, 50);
   }
 
-  jump() {}
+  jump() {
+    this.speedY= 30;
+  }
 }
