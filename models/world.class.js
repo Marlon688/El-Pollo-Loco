@@ -24,12 +24,13 @@ class World {
 
   checkCollisions() {
     setInterval(() => {
-        this.level1.enemies.forEach( (enemy) => {
-            if(this.character.isCollidding(enemy)) {
-              console.log('collision with Character', enemy);
-            }
-        });
-    }, 1000);
+      this.level.enemies.forEach((enemy) => {
+        if (this.character.isColliding(enemy)) {
+          this.character.hit();
+        }
+          
+      });
+    }, 200);
   }
 
   draw() {
@@ -59,16 +60,13 @@ class World {
 
   addToMap(mo) {
     if (mo.otherDirection) {
-    this.flipImage(mo);
-
+      this.flipImage(mo);
     }
-   
+
     mo.draw(this.ctx);
     mo.drawFrame(this.ctx);
-   
-    
+
     if (mo.otherDirection) {
-   
       this.flipImageBack(mo);
     }
   }
@@ -77,7 +75,7 @@ class World {
     this.ctx.save();
     this.ctx.translate(mo.width, 0);
     this.ctx.scale(-1, 1);
-    mo.x = mo.x * -1
+    mo.x = mo.x * -1;
   }
 
   flipImageBack(mo) {
