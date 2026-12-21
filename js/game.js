@@ -32,6 +32,10 @@ window.addEventListener("keydown", (e) => {
     keyboard.Space = true;
   }
 
+  if (event.keyCode == 68) {
+    keyboard.Space = true;
+  }
+
 });
 
 window.addEventListener("keyup", (e) => {
@@ -52,6 +56,10 @@ if (event.keyCode == 38) {
   }
 
   if (event.keyCode == 32) {
+    keyboard.Space = false;
+  }
+
+  if (event.keyCode == 68) {
     keyboard.Space = false;
   }
 console.log(e);

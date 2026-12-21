@@ -8,14 +8,17 @@ class World {
   ctx;
   keyboard;
   camara_x = 0;
+  statusBar = new Statusbar();
+  throwableObjects=[new ThrowableObject()];
 
   constructor(canvas, keyboard) {
-    this.ctx = canvas.getContext("2d");
+    this.ctx = canvas.getContext('2d');
     this.canvas = canvas;
     this.keyboard = keyboard;
     this.draw();
     this.setWorld();
     this.checkCollisions();
+    this.run();
   }
 
   setWorld() {
@@ -27,8 +30,8 @@ class World {
       this.level.enemies.forEach((enemy) => {
         if (this.character.isColliding(enemy)) {
           this.character.hit();
+          this.statusBar.setPercentage(this.character.energy)
         }
-          
       });
     }, 200);
   }
@@ -39,9 +42,15 @@ class World {
     this.ctx.translate(this.camara_x, 0);
 
     this.addObjectsToMap(this.level.backgroundObjects);
+
+    this.ctx.translate(-this.camara_x, 0);
+    this.addToMap(this.statusBar);
+    this.ctx.translate(this.camara_x, 0);
+
     this.addToMap(this.character);
     this.addObjectsToMap(this.level.clouds);
     this.addObjectsToMap(this.level.enemies);
+    this.addObjectsToMap(this.throwableObjects);
 
     this.ctx.translate(-this.camara_x, 0);
 
