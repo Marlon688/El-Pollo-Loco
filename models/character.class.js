@@ -2,6 +2,7 @@ class Character extends MovableObject {
   height = 300;
   y = 150;
   speed = 10;
+  lastMove = new Date().getTime();
   IMAGES_WALKING = [
     'img/2_character_pepe/2_walk/W-21.png',
     'img/2_character_pepe/2_walk/W-22.png',
@@ -22,7 +23,19 @@ class Character extends MovableObject {
     'img/2_character_pepe/1_idle/idle/I-8.png',
     'img/2_character_pepe/1_idle/idle/I-9.png',
     'img/2_character_pepe/1_idle/idle/I-10.png',
+  ];
 
+  IMAGES_SLEEP = [
+    'img/2_character_pepe/1_idle/long_idle/I-11.png',
+    'img/2_character_pepe/1_idle/long_idle/I-12.png',
+    'img/2_character_pepe/1_idle/long_idle/I-13.png',
+    'img/2_character_pepe/1_idle/long_idle/I-14.png',
+    'img/2_character_pepe/1_idle/long_idle/I-15.png',
+    'img/2_character_pepe/1_idle/long_idle/I-16.png',
+    'img/2_character_pepe/1_idle/long_idle/I-17.png',
+    'img/2_character_pepe/1_idle/long_idle/I-18.png',
+    'img/2_character_pepe/1_idle/long_idle/I-19.png',
+    'img/2_character_pepe/1_idle/long_idle/I-20.png',
   ];
 
   IMAGES_JUMPING = [
@@ -59,6 +72,7 @@ class Character extends MovableObject {
     this.loadImages(this.IMAGES_WALKING);
     this.loadImages(this.IMAGES_JUMPING);
     this.loadImages(this.IMAGES_IDLE);
+    this.loadImages(this.IMAGES_SLEEP);
     this.loadImages(this.IMAGES_DEAD);
     this.loadImages(this.IMAGES_HURT);
     this.applyGravity();
@@ -66,6 +80,14 @@ class Character extends MovableObject {
   }
   animate() {
     setInterval(() => {
+      if (
+        this.world.keyboard.RIGHT ||
+        this.world.keyboard.LEFT ||
+        this.world.keyboard.Space
+      ) {
+        this.lastMove = new Date().getTime();
+      }
+
       if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
         this.moveRight();
         this.otherDirection = false;
@@ -84,23 +106,27 @@ class Character extends MovableObject {
     }, 1000 / 60);
 
     setInterval(() => {
-
       if (this.isDead()) {
         this.playAnimation(this.IMAGES_DEAD);
       } else if (this.isHurt()) {
         this.playAnimation(this.IMAGES_HURT);
-      }else if( this.isAboveGround()){
-        this.playAnimation(this.IMAGES_JUMPING);
+      } else if (this.isAboveGround()) {
+        this.playJumpAnimation(this.IMAGES_JUMPING);
       } else {
         if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
           // Walk animation
           this.playAnimation(this.IMAGES_WALKING);
-        } else {this.playAnimation(this.Images_IDLE);
-
-        }   
-      }
+        } else if (this.isSleeping()) {
+          this.playAnimation(this.IMAGES_SLEEP, 0.3);
+        } else {
+          this.playAnimation(this.IMAGES_IDLE, 0.3) ;
+      }}
     }, 50);
   }
 
-
+  isSleeping() {
+    let timepassed = new Date().getTime() - this.lastMove;
+    timepassed = timepassed / 1000;
+    return timepassed > 10;
+  }
 }

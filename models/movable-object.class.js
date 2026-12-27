@@ -66,16 +66,16 @@ class MovableObject extends DrawableObject {
 
 
 
-  playAnimation(images) {
-    let i = this.currentImage % images.length;
+  playAnimation(images, speed = 1) {
+    let i = Math.floor(this.currentImage) % images.length;
     let path = images[i];
     this.img = this.imageCache[path];
-    this.currentImage++;
+    this.currentImage += speed;   
   }
 
   playJumpAnimation(images){
     let i = Math.min(Math.floor(this.currentImage), images.length -1);
-    this.img = this.imageCache[images[i]]
+    this.img = this.imageCache[images[i]];
     this.currentImage+=0.5;
   }
   moveRight() {
@@ -89,6 +89,6 @@ class MovableObject extends DrawableObject {
   jump() {
   this.speedY = 30;
   this.currentImage = 0;
-}
+}   
 
 }
