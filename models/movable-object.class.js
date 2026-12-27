@@ -19,7 +19,7 @@ class MovableObject extends DrawableObject {
     if(this instanceof ThrowableObject) {
       return true;
     } else {}
-    return this.y < 135;
+    return this.y < 150;
   }
 
   drawFrame(ctx) {
@@ -72,6 +72,12 @@ class MovableObject extends DrawableObject {
     this.img = this.imageCache[path];
     this.currentImage++;
   }
+
+  playJumpAnimation(images){
+    let i = Math.min(Math.floor(this.currentImage), images.length -1);
+    this.img = this.imageCache[images[i]]
+    this.currentImage+=0.5;
+  }
   moveRight() {
     this.x += this.speed;
   }
@@ -81,6 +87,8 @@ class MovableObject extends DrawableObject {
   }
 
   jump() {
-    this.speedY = 30;
-  }
+  this.speedY = 30;
+  this.currentImage = 0;
+}
+
 }

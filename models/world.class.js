@@ -9,7 +9,7 @@ class World {
   keyboard;
   camara_x = 0;
   statusBar = new Statusbar();
-  throwableObjects=[new ThrowableObject()];
+  throwableObjects=[];
 
   constructor(canvas, keyboard) {
     this.ctx = canvas.getContext('2d');
@@ -17,7 +17,7 @@ class World {
     this.keyboard = keyboard;
     this.draw();
     this.setWorld();
-    this.checkCollisions();
+    
     this.run();
   }
 
@@ -25,16 +25,29 @@ class World {
     this.character.world = this;
   }
 
-  checkCollisions() {
+  run() {
     setInterval(() => {
+
+      this.checkCollisions();
+      this.checkThrowObjects();
+        }, 200);
+  }
+
+  checkThrowObjects() {
+    if(this.keyboard.D) {
+      let bottle = new ThrowableObject(this.character.x + 100, this.character.y);
+this.throwableObjects.push(bottle);
+
+    }
+  }
+  checkCollisions() {
       this.level.enemies.forEach((enemy) => {
         if (this.character.isColliding(enemy)) {
           this.character.hit();
           this.statusBar.setPercentage(this.character.energy)
         }
       });
-    }, 200);
-  }
+    }
 
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);

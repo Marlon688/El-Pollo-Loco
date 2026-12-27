@@ -33,7 +33,7 @@ window.addEventListener("keydown", (e) => {
   }
 
   if (event.keyCode == 68) {
-    keyboard.Space = true;
+    keyboard.D = true;
   }
 
 });
@@ -60,7 +60,7 @@ if (event.keyCode == 38) {
   }
 
   if (event.keyCode == 68) {
-    keyboard.Space = false;
+    keyboard.D = false;
   }
 console.log(e);
 });

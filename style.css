@@ -1,9 +1,26 @@
+@font-face {
+  font-family: 'elriot';
+  src: url('./fonts/ELRIOTT2.TTF') format('truetype');
+}
+
 body {
   display: flex;
+  justify-content: center;
   flex-direction: column;
   align-items: center;
+  min-height: 100vh;
+  background-image: url(./img/5_background/Desert.png);
+  background-size: cover;
+  background-position: center;
+  font-family: 'elriot';
 }
 
 canvas {
   background-color: black;
+  margin-bottom: 160px;
+}
+h1 {
+  font-size: 100px;
+  font-weight: 100;
+  margin-bottom: 10px;
 }
