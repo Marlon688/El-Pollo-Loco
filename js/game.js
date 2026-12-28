@@ -64,3 +64,33 @@ if (event.keyCode == 38) {
   }
 console.log(e);
 });
+
+
+function toggleFullscreen(){
+  let container = document.getElementById('fullscreen');
+  if (!document.fullscreenElement) {
+  enterFullscreen(container);
+  } else {
+    exitFullscreen();
+  }
+}
+
+function enterFullscreen(elem) {
+  if (elem.requestFullscreen) {
+    elem.requestFullscreen();
+  } else if (elem.webkitRequestFullscreen) { /* Safari */
+    elem.webkitRequestFullscreen();
+  } else if (elem.msRequestFullscreen) { /* IE11 */
+    elem.msRequestFullscreen();
+  }
+}
+
+function exitFullscreen() {
+  if (document.exitFullscreen) {
+    document.exitFullscreen();
+  } else if (document.webkitExitFullscreen) { /* Safari */
+    document.webkitExitFullscreen();
+  } else if (document.msExitFullscreen) { /* IE11 */
+    document.msExitFullscreen();
+  }
+}
