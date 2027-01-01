@@ -94,3 +94,14 @@ function exitFullscreen() {
     document.msExitFullscreen();
   }
 }
+
+
+function updateFullscreenIcon() {
+  let icon =document.getElementById('fullscreenIcon');
+  if (document.fullscreenElement) {
+    icon.src = 'img/icons/fullscreen_exit.svg';
+  } else {
+    icon.src = 'img/icons/fullscreen.svg';
+  }
+}
+document.addEventListener('fullscreenchange', updateFullscreenIcon);
