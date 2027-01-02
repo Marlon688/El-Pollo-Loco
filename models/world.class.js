@@ -9,7 +9,7 @@ class World {
   keyboard;
   camara_x = 0;
   statusBar = new Statusbar();
-  throwableObjects=[];
+  throwableObjects = [];
 
   constructor(canvas, keyboard) {
     this.ctx = canvas.getContext('2d');
@@ -17,7 +17,7 @@ class World {
     this.keyboard = keyboard;
     this.draw();
     this.setWorld();
-    
+
     this.run();
   }
 
@@ -27,27 +27,52 @@ class World {
 
   run() {
     setInterval(() => {
-
       this.checkCollisions();
+    }, 1000 / 60);
+
+    setInterval(() => {
       this.checkThrowObjects();
-        }, 200);
+    }, 200);
   }
 
   checkThrowObjects() {
-    if(this.keyboard.D) {
-      let bottle = new ThrowableObject(this.character.x + 100, this.character.y);
-this.throwableObjects.push(bottle);
-
+    if (this.keyboard.D) {
+      let bottle = new ThrowableObject(
+        this.character.x + 100,
+        this.character.y,
+      );
+      this.throwableObjects.push(bottle);
     }
   }
   checkCollisions() {
-      this.level.enemies.forEach((enemy) => {
-        if (this.character.isColliding(enemy)) {
-          this.character.hit();
-          this.statusBar.setPercentage(this.character.energy);
-        }
-      });
+    let isStomping =
+      this.character.isAboveGround() && this.character.speedY < 0;
+    let hasStomped = false;
+
+    this.level.enemies.forEach((enemy) => {
+      if (this.handleEnemyCollision(enemy, isStomping)) {
+        hasStomped = true;
+      }
+    });
+    if (hasStomped) {
+      this.character.speedY = 20;
     }
+  }
+
+  handleEnemyCollision(enemy, isStomping) {
+    if (!this.character.isColliding(enemy) || enemy.isDead()) {
+      return false;
+    }
+    if (isStomping) {
+      enemy.energy = 0;
+      return true;
+
+    }  if (!this.character.isHurt()) {
+      this.character.hit();
+      this.statusBar.setPercentage(this.character.energy);
+    }
+    return false;
+  }
 
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
